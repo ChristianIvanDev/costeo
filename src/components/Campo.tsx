@@ -10,10 +10,12 @@ interface Props {
   ayuda?: string;
   min?: number;
   decimales?: boolean;
+  /** La etiqueta solo para lectores de pantalla (en tablas, donde la fila ya la dice). */
+  etiquetaOculta?: boolean;
 }
 
 /** Campo de número que deja escribir «150,000» o «21.5» sin pelearse con el cursor. */
-export function Numero({ etiqueta, valor, alCambiar, prefijo, sufijo, ayuda, min = 0, decimales = true }: Props) {
+export function Numero({ etiqueta, valor, alCambiar, prefijo, sufijo, ayuda, min = 0, decimales = true, etiquetaOculta = false }: Props) {
   const id = useId();
   const [texto, setTexto] = useState(() => (Number.isFinite(valor) && valor !== 0 ? String(valor) : ''));
   useEffect(() => {
@@ -26,7 +28,7 @@ export function Numero({ etiqueta, valor, alCambiar, prefijo, sufijo, ayuda, min
   const mal = texto !== '' && (!Number.isFinite(n) || n < min);
   return (
     <div className="campo">
-      <label htmlFor={id}>{etiqueta}</label>
+      <label htmlFor={id} className={etiquetaOculta ? 'oculto' : undefined}>{etiqueta}</label>
       <div className={`entrada${mal ? ' entrada--mal' : ''}`}>
         {prefijo && <span className="entrada__adorno" aria-hidden="true">{prefijo}</span>}
         <input
