@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Costeo
 
 **¿Cuánto te cuesta de verdad traerlo?** Costeo compara cotizaciones de importación con distintos Incoterms 2020 y te dice qué ya viene en cada precio, qué te toca pagar a ti, cuánto pagas de impuestos al importar a México y el costo de cada pieza puesta en tu bodega. Todo se calcula en tu navegador.

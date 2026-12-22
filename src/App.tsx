@@ -42,12 +42,7 @@ export function App() {
     <div className="app">
       <header className="cabecera">
         <a className="marca" href="./">
-          <span className="marca__icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 8l9-5 9 5v8l-9 5-9-5z" />
-              <path d="M3 8l9 5 9-5M12 13v8" />
-            </svg>
-          </span>
+          <img className="marca__logo" src="favicon.svg" alt="" width="34" height="34" />
           Costeo
         </a>
         <button type="button" className="boton" onClick={copiar} title="El enlace lleva tus cotizaciones: compártelo solo con quien quieras">
