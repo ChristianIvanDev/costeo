@@ -30,7 +30,9 @@ export function App() {
     try {
       await navigator.clipboard.writeText(url);
     } catch {
-      history.replaceState(null, '', url);
+      // Sin permiso para el portapapeles: se muestra para copiarlo a mano, sin dejarlo en el historial.
+      window.prompt('Copia este enlace:', url);
+      return;
     }
     setCopiado(true);
     setTimeout(() => setCopiado(false), 2200);
