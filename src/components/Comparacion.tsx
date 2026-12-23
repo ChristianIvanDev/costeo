@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Datos, ResultadoCotizacion } from '../core/costeo';
 import { pesos, porciento } from '../formato';
+import { Deslizable } from './Deslizable';
 
 interface Props {
   datos: Datos;
@@ -51,7 +52,7 @@ export function Comparacion({ datos, resultados, mejor, elegida, elegir }: Props
           const p = partes(r, datos.acreditaIva);
           const nombre = r.cotizacion.nombre || `Cotización ${i + 1}`;
           return (
-            <button key={r.cotizacion.id} type="button" className="barra" aria-pressed={elegida === i} onClick={() => elegir(i)} aria-label={`${nombre}, ${r.cotizacion.incoterm}: ${pesos(r.costo)}. Ver el desglose`}>
+            <button key={r.cotizacion.id} type="button" className="barra" aria-pressed={elegida === i} onClick={() => elegir(i)}>
               <span className="barra__nombre">
                 <span className="insignia" aria-hidden="true">{i + 1}</span>
                 <span className="barra__texto">
@@ -82,12 +83,13 @@ export function Comparacion({ datos, resultados, mejor, elegida, elegir }: Props
                 <strong>{pesos(r.costo)}</strong>
                 <span className="tenue">{pesos(r.unitario)} por {unidad.replace(/s$/, '')}</span>
               </span>
+              <span className="oculto">Ver el desglose</span>
             </button>
           );
         })}
       </div>
 
-      <div className="tabla-envoltura">
+      <Deslizable nombre="Resumen de cada cotización">
         <table className="tabla tabla--resumen">
           <caption className="oculto">Resumen de cada cotización</caption>
           <thead>
@@ -119,7 +121,7 @@ export function Comparacion({ datos, resultados, mejor, elegida, elegir }: Props
             ))}
           </tbody>
         </table>
-      </div>
+      </Deslizable>
     </section>
   );
 }

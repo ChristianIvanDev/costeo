@@ -1,6 +1,7 @@
 import { INCREMENTABLES, nombreTramo, TRAMOS, type Datos, type Gasto, type TramoCapturable } from '../core/costeo';
 import { pagaVendedor } from '../core/incoterms';
 import { Numero } from './Campo';
+import { Deslizable } from './Deslizable';
 
 interface Props {
   datos: Datos;
@@ -28,7 +29,7 @@ export function Tramos({ datos, cambiar }: Props) {
         Captura cuánto cuesta cada tramo si lo contratas tú. Se usa en las cotizaciones donde te toca pagarlo; donde lo paga el vendedor, ya
         viene en su precio.
       </p>
-      <div className="tabla-envoltura">
+      <Deslizable nombre="Costo de cada tramo">
         <table className="tabla matriz">
           <thead>
             <tr>
@@ -63,7 +64,7 @@ export function Tramos({ datos, cambiar }: Props) {
                     <button
                       type="button"
                       className="moneda"
-                      aria-label={`Moneda: ${g.moneda === 'USD' ? 'dólares' : 'pesos'}. Cambiar`}
+                      aria-label={`${g.moneda}, ${g.moneda === 'USD' ? 'dólares' : 'pesos'}. Cambiar moneda`}
                       onClick={() => set(t, { moneda: g.moneda === 'USD' ? 'MXN' : 'USD' })}
                     >
                       {g.moneda}
@@ -90,7 +91,7 @@ export function Tramos({ datos, cambiar }: Props) {
             })}
           </tbody>
         </table>
-      </div>
+      </Deslizable>
     </section>
   );
 }
